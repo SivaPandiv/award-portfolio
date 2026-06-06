@@ -19,7 +19,7 @@ function App() {
 
       {/* HERO */}
       <section className="min-h-screen flex items-center justify-center px-6">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center md:items-end">
 
           {/* Left */}
           <div>
@@ -57,20 +57,13 @@ function App() {
           </div>
 
           {/* Right Photo */}
-          <div className="flex justify-center">
-            <div className="relative">
-
-              <div className="absolute inset-0 bg-cyan-500 blur-[100px] opacity-30 rounded-full"></div>
-
+          <div className="flex justify-center items-center">
+            <div className="relative flex items-center justify-center">
+              <div className="absolute inset-0 bg-cyan-500 blur-[100px] opacity-30 rounded-full" />
               <img
                 src={photo}
                 alt="Nanthidha"
-                style={{
-                  objectFit: "contain",
-                  objectPosition: "center center",
-                  backgroundColor: "#fff",
-                }}
-                className="relative w-64 h-64 md:w-[320px] md:h-[320px] rounded-full border-4 border-cyan-400 shadow-[0_0_60px_rgba(34,211,238,0.5)] p-2"
+                className="relative object-cover object-top w-64 h-64 md:w-[320px] md:h-[320px] rounded-full border-4 border-cyan-400 shadow-[0_0_60px_rgba(34,211,238,0.5)]"
               />
             </div>
           </div>
@@ -105,7 +98,7 @@ function App() {
 </div>
 
 {/* EXPERIENCE */}
-<div className="grid gap-6">
+<div className="grid gap-6 py-20 px-6">
 
   <div className="bg-white/5 border border-white/10 p-8 rounded-3xl">
     <h3 className="text-cyan-400 text-2xl font-bold">
