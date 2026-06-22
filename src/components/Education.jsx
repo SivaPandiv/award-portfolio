@@ -13,7 +13,7 @@ const CERTS = [
 ];
 const AWARDS = [
   { text:'Dr. Kalam Young Achiever Award', year:'2024', icon:'🌟', color:'#38bdf8' },
-  { text:'3rd Place — Naan Mudhalvan Hackathon', year:'2025', icon:'🥉', color:'#94a3b8' },
+  { text:'3rd Place — Naan Mudhalvan Hackathon', year:'2025', icon:'🥉', color:'#cbd5e1' },
   { text:'National Conference Participant', year:'', icon:'🎤', color:'#67e8f9' },
 ];
 
@@ -30,7 +30,7 @@ export default function Education() {
     return () => obs.disconnect();
   }, []);
 
-  const card = { background:'rgba(14,22,41,0.5)', border:'1px solid rgba(56,189,248,0.1)', borderRadius:'16px', transition:'all .3s', opacity:0, transform:'translateY(16px)' };
+  const card = { opacity:0, transform:'translateY(16px)' };
 
   return (
     <section id="education" ref={sectionRef} style={{ padding:'120px 0', position:'relative', zIndex:1, background:'rgba(8,12,24,0.4)' }}>
@@ -49,9 +49,9 @@ export default function Education() {
             <p style={{ fontFamily:"'Space Mono',monospace", fontSize:'10px', letterSpacing:'3px', textTransform:'uppercase', color:'#38bdf8', marginBottom:'20px' }}>Academic</p>
             <div style={{ display:'flex', flexDirection:'column', gap:'14px' }}>
               {EDU.map((e, i) => (
-                <div key={i} className="edu-reveal" style={{ ...card, padding:'22px 24px', display:'flex', gap:'16px', alignItems:'flex-start' }}
-                  onMouseEnter={el => { el.currentTarget.style.borderColor=`${e.color}40`; el.currentTarget.style.transform='translateX(4px)'; el.currentTarget.style.background='rgba(56,189,248,0.05)'; }}
-                  onMouseLeave={el => { el.currentTarget.style.borderColor='rgba(56,189,248,0.1)'; el.currentTarget.style.transform='translateX(0)'; el.currentTarget.style.background='rgba(14,22,41,0.5)'; }}
+                <div key={i} className="edu-reveal glass-panel" style={{ ...card, padding:'22px 24px', display:'flex', gap:'16px', alignItems:'flex-start', cursor: 'default' }}
+                  onMouseEnter={el => { el.currentTarget.style.borderColor=`${e.color}50`; el.currentTarget.style.transform='translateY(-4px)'; el.currentTarget.style.boxShadow=`0 16px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1), 0 0 0 1px ${e.color}20`; }}
+                  onMouseLeave={el => { el.currentTarget.style.borderColor='rgba(255, 255, 255, 0.06)'; el.currentTarget.style.transform='translateY(0)'; el.currentTarget.style.boxShadow=''; }}
                 >
                   <div style={{ width:'44px', height:'44px', borderRadius:'12px', flexShrink:0, background:`${e.color}15`, border:`1px solid ${e.color}30`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'20px' }}>{e.icon}</div>
                   <div>
@@ -66,7 +66,7 @@ export default function Education() {
             <p style={{ fontFamily:"'Space Mono',monospace", fontSize:'10px', letterSpacing:'3px', textTransform:'uppercase', color:'#38bdf8', margin:'36px 0 16px' }}>Achievements</p>
             <div style={{ display:'flex', flexDirection:'column', gap:'10px' }}>
               {AWARDS.map((a, i) => (
-                <div key={i} className="edu-reveal" style={{ ...card, padding:'14px 18px', display:'flex', alignItems:'center', gap:'14px' }}>
+                <div key={i} className="edu-reveal glass-panel" style={{ ...card, padding:'14px 18px', display:'flex', alignItems:'center', gap:'14px' }}>
                   <span style={{ width:'36px', height:'36px', borderRadius:'10px', flexShrink:0, background:`${a.color}15`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'16px' }}>{a.icon}</span>
                   <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontSize:'13px', fontWeight:600, color:'#e2e8f0', flex:1 }}>{a.text}</span>
                   {a.year && <span style={{ fontFamily:"'Space Mono',monospace", fontSize:'11px', color:a.color, fontWeight:700 }}>{a.year}</span>}
@@ -80,9 +80,9 @@ export default function Education() {
             <p style={{ fontFamily:"'Space Mono',monospace", fontSize:'10px', letterSpacing:'3px', textTransform:'uppercase', color:'#38bdf8', marginBottom:'20px' }}>Certifications</p>
             <div style={{ display:'flex', flexDirection:'column', gap:'12px' }}>
               {CERTS.map((c, i) => (
-                <div key={i} className="edu-reveal" style={{ ...card, padding:'20px 22px', display:'flex', gap:'16px', alignItems:'center' }}
-                  onMouseEnter={el => { el.currentTarget.style.borderColor=`${c.color}40`; el.currentTarget.style.transform='translateX(4px)'; el.currentTarget.style.background='rgba(56,189,248,0.05)'; }}
-                  onMouseLeave={el => { el.currentTarget.style.borderColor='rgba(56,189,248,0.1)'; el.currentTarget.style.transform='translateX(0)'; el.currentTarget.style.background='rgba(14,22,41,0.5)'; }}
+                <div key={i} className="edu-reveal glass-panel" style={{ ...card, padding:'20px 22px', display:'flex', gap:'16px', alignItems:'center', cursor: 'default' }}
+                  onMouseEnter={el => { el.currentTarget.style.borderColor=`${c.color}50`; el.currentTarget.style.transform='translateY(-4px)'; el.currentTarget.style.boxShadow=`0 16px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1), 0 0 0 1px ${c.color}20`; }}
+                  onMouseLeave={el => { el.currentTarget.style.borderColor='rgba(255, 255, 255, 0.06)'; el.currentTarget.style.transform='translateY(0)'; el.currentTarget.style.boxShadow=''; }}
                 >
                   <div style={{ width:'44px', height:'44px', borderRadius:'12px', flexShrink:0, background:`${c.color}15`, border:`1px solid ${c.color}28`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'20px' }}>{c.icon}</div>
                   <div>
@@ -94,10 +94,10 @@ export default function Education() {
             </div>
 
             {/* Quick facts */}
-            <div className="edu-reveal" style={{ ...card, marginTop:'24px', padding:'28px', background:'linear-gradient(135deg,rgba(56,189,248,0.07),rgba(129,140,248,0.04))', border:'1px solid rgba(56,189,248,0.2)' }}>
+            <div className="edu-reveal glass-panel" style={{ ...card, marginTop:'24px', padding:'28px', background:'linear-gradient(135deg,rgba(56,189,248,0.07),rgba(129,140,248,0.04))' }}>
               <p style={{ fontFamily:"'Space Mono',monospace", fontSize:'10px', letterSpacing:'3px', textTransform:'uppercase', color:'#38bdf8', marginBottom:'16px' }}>Quick Facts</p>
               {[['🏛️','B.E. Computer Science'],['📊','8.07 CGPA'],['📜','4 Certifications'],['🏆','2 Major Awards'],['💡','4 Internships']].map(([icon, text]) => (
-                <div key={text} style={{ display:'flex', gap:'10px', marginBottom:'10px', fontSize:'13.5px', color:'#94a3b8' }}>
+                <div key={text} style={{ display:'flex', gap:'10px', marginBottom:'10px', fontSize:'13.5px', color:'#cbd5e1' }}>
                   <span>{icon}</span><span>{text}</span>
                 </div>
               ))}

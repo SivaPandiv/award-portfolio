@@ -29,8 +29,8 @@ function Cursor() {
     };
     raf.current = requestAnimationFrame(animate);
 
-    const grow  = () => { if(dot.current){dot.current.style.width='14px';dot.current.style.height='14px';dot.current.style.background='#f59e0b';} if(ring.current){ring.current.style.width='50px';ring.current.style.height='50px';ring.current.style.borderColor='rgba(245,158,11,0.3)';} };
-    const shrink = () => { if(dot.current){dot.current.style.width='8px';dot.current.style.height='8px';dot.current.style.background='#10b981';} if(ring.current){ring.current.style.width='36px';ring.current.style.height='36px';ring.current.style.borderColor='rgba(16,185,129,0.5)';} };
+    const grow  = () => { if(dot.current){dot.current.style.width='14px';dot.current.style.height='14px';dot.current.style.background='#0ea5e9';} if(ring.current){ring.current.style.width='50px';ring.current.style.height='50px';ring.current.style.borderColor='rgba(14, 165, 233,0.3)';} };
+    const shrink = () => { if(dot.current){dot.current.style.width='8px';dot.current.style.height='8px';dot.current.style.background='#2563eb';} if(ring.current){ring.current.style.width='36px';ring.current.style.height='36px';ring.current.style.borderColor='rgba(37, 99, 235,0.5)';} };
     document.querySelectorAll('a,button,[role=button]').forEach(el => { el.addEventListener('mouseenter', grow); el.addEventListener('mouseleave', shrink); });
 
     return () => { window.removeEventListener('mousemove', move); cancelAnimationFrame(raf.current); };
@@ -38,8 +38,8 @@ function Cursor() {
 
   return (
     <>
-      <div ref={dot} style={{ position:'fixed', width:'8px', height:'8px', background:'#10b981', borderRadius:'50%', pointerEvents:'none', zIndex:9999, transform:'translate(-50%,-50%)', transition:'width .2s,height .2s,background .2s' }} />
-      <div ref={ring} style={{ position:'fixed', width:'36px', height:'36px', border:'1.5px solid rgba(16,185,129,0.5)', borderRadius:'50%', pointerEvents:'none', zIndex:9998, transform:'translate(-50%,-50%)', transition:'width .3s,height .3s,border-color .2s' }} />
+      <div ref={dot} style={{ position:'fixed', width:'8px', height:'8px', background:'#2563eb', borderRadius:'50%', pointerEvents:'none', zIndex:9999, transform:'translate(-50%,-50%)', transition:'width .2s,height .2s,background .2s' }} />
+      <div ref={ring} style={{ position:'fixed', width:'36px', height:'36px', border:'1.5px solid rgba(37, 99, 235,0.5)', borderRadius:'50%', pointerEvents:'none', zIndex:9998, transform:'translate(-50%,-50%)', transition:'width .3s,height .3s,border-color .2s' }} />
     </>
   );
 }
@@ -63,32 +63,32 @@ function About() {
   }, []);
 
   const TRAITS = [
-    { icon: '⚡', title: 'Fast Learner', desc: 'Rapidly adapts to new languages, frameworks, and tools.', color: '#10b981' },
-    { icon: '🔍', title: 'Problem Solver', desc: 'Breaks down complex challenges into elegant solutions.', color: '#f59e0b' },
-    { icon: '🤝', title: 'Collaborative', desc: 'Thrives in team environments with clear communication.', color: '#34d399' },
-    { icon: '✦', title: 'Detail-Oriented', desc: 'Writes clean, maintainable code with precision.', color: '#fcd34d' },
+    { icon: '⚡', title: 'Fast Learner', desc: 'Rapidly adapts to new languages, frameworks, and tools.', color: '#2563eb' },
+    { icon: '🔍', title: 'Problem Solver', desc: 'Breaks down complex challenges into elegant solutions.', color: '#0ea5e9' },
+    { icon: '🤝', title: 'Collaborative', desc: 'Thrives in team environments with clear communication.', color: '#60a5fa' },
+    { icon: '✦', title: 'Detail-Oriented', desc: 'Writes clean, maintainable code with precision.', color: '#38bdf8' },
   ];
 
   const revealBase = { opacity: 0, transform: 'translateY(16px)', transition: 'opacity .6s ease, transform .6s ease' };
 
   return (
     <section id="about" ref={sectionRef} style={{ padding: '120px 0', position: 'relative', zIndex: 1 }}>
-      <div style={{ position:'absolute',inset:0,background:'radial-gradient(ellipse 60% 50% at 70% 50%,rgba(16,185,129,0.05),transparent)',pointerEvents:'none' }} />
+      <div style={{ position:'absolute',inset:0,background:'radial-gradient(ellipse 60% 50% at 70% 50%,rgba(37, 99, 235,0.05),transparent)',pointerEvents:'none' }} />
       <div className="container">
         <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'80px', alignItems:'center' }} className="about-2col">
 
           {/* Left */}
           <div>
             <div className="about-reveal label" style={revealBase}><span className="label-dot" />About Me</div>
-            <h2 className="about-reveal" style={{ ...revealBase, fontFamily:"'Space Grotesk',sans-serif", fontSize:'clamp(2.2rem,5vw,3.6rem)', fontWeight:700, letterSpacing:'-0.03em', color:'#ecfdf5', marginBottom:'24px', lineHeight:1.05 }}>
+            <h2 className="about-reveal" style={{ ...revealBase, fontFamily:"'Space Grotesk',sans-serif", fontSize:'clamp(2.2rem,5vw,3.6rem)', fontWeight:700, letterSpacing:'-0.03em', color:'#f8fafc', marginBottom:'24px', lineHeight:1.05 }}>
               Building things<br/>
-              <span style={{ background:'linear-gradient(135deg,#10b981,#f59e0b)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>that matter.</span>
+              <span style={{ background:'linear-gradient(135deg,#2563eb,#0ea5e9)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>that matter.</span>
             </h2>
-            <p className="about-reveal" style={{ ...revealBase, fontSize:'15.5px', lineHeight:1.85, color:'#94a3b8', marginBottom:'20px' }}>
+            <p className="about-reveal" style={{ ...revealBase, fontSize:'15.5px', lineHeight:1.85, color:'#cbd5e1', marginBottom:'20px' }}>
               Entry-level Software and Web Developer with a strong foundation in Computer Science and hands-on internship experience.
               Skilled in <strong style={{ color:'#a7f3d0', fontWeight:600 }}>Java, Python, HTML, CSS & JavaScript</strong> — building responsive applications with a keen eye for quality.
             </p>
-            <p className="about-reveal" style={{ ...revealBase, fontSize:'15.5px', lineHeight:1.85, color:'#94a3b8', marginBottom:'40px' }}>
+            <p className="about-reveal" style={{ ...revealBase, fontSize:'15.5px', lineHeight:1.85, color:'#cbd5e1', marginBottom:'40px' }}>
               Quick learner who thrives in dynamic environments and is eager to contribute to innovative, real-world projects that create impact.
             </p>
             <a href="#contact" id="about-cta" className="about-reveal btn btn-primary" style={{ ...revealBase }}>
@@ -100,15 +100,12 @@ function About() {
           {/* Right — trait grid */}
           <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'14px' }}>
             {TRAITS.map((t, i) => (
-              <div key={t.title} className="about-reveal" style={{
+              <div key={t.title} className="about-reveal glass-panel" style={{
                 ...revealBase,
-                padding:'24px 22px',
-                background:'rgba(255,255,255,0.025)',
-                border:'1px solid rgba(255,255,255,0.07)',
-                borderRadius:'18px', transition:'all .3s',
+                padding:'24px 22px', cursor:'default'
               }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor=`${t.color}35`; e.currentTarget.style.background=`${t.color}06`; e.currentTarget.style.transform='scale(1.02)'; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor='rgba(255,255,255,0.07)'; e.currentTarget.style.background='rgba(255,255,255,0.025)'; e.currentTarget.style.transform='scale(1)'; }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor=`${t.color}50`; e.currentTarget.style.transform='translateY(-4px) scale(1.02)'; e.currentTarget.style.boxShadow=`0 16px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1), 0 0 0 1px ${t.color}20`; }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor='rgba(255, 255, 255, 0.06)'; e.currentTarget.style.transform='scale(1)'; e.currentTarget.style.boxShadow=''; }}
               >
                 <div style={{ fontSize:'28px', marginBottom:'14px' }}>{t.icon}</div>
                 <h3 style={{ fontFamily:"'Space Grotesk',sans-serif", fontSize:'14px', fontWeight:700, color:'#e2e8f0', marginBottom:'6px' }}>{t.title}</h3>
@@ -134,7 +131,7 @@ function Divider() {
 
 export default function App() {
   return (
-    <div style={{ minHeight:'100vh', background:'#060f0a' }}>
+    <div style={{ minHeight:'100vh', background:'#020617' }}>
       <Cursor />
       <Navbar />
       <main>

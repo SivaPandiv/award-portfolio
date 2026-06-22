@@ -6,7 +6,7 @@ const PROJECTS = [
     category:'Full-Stack · Java',
     desc:'A full-stack Java Spring Boot & MySQL application with REST APIs for complaint registration and tracking — streamlining issue resolution workflows end-to-end.',
     tech:['Java','Spring Boot','MySQL','REST APIs'],
-    accent:'#10b981',
+    accent:'#2563eb',
     highlights:['REST API Architecture','Complaint Tracking','Issue Resolution','MySQL Database'],
     featured:true,
   },
@@ -15,7 +15,7 @@ const PROJECTS = [
     category:'Frontend · Web',
     desc:'A responsive food ordering web app with user-friendly UI and dynamic features — enabling menu browsing, ordering, and seamless mobile experience.',
     tech:['HTML5','CSS3','JavaScript'],
-    accent:'#f59e0b',
+    accent:'#0ea5e9',
     highlights:['Responsive Design','Dynamic Menu','Order Flow','Mobile First'],
     featured:false,
   },
@@ -24,7 +24,7 @@ const PROJECTS = [
     category:'Web App · Social Impact',
     desc:'A safety-focused web application with emergency alert features and an intuitive UI built to empower women with quick access to safety resources.',
     tech:['HTML5','CSS3','JavaScript'],
-    accent:'#34d399',
+    accent:'#60a5fa',
     highlights:['Emergency Alerts','Intuitive UI','Responsive','Safety-Focused'],
     featured:false,
   },
@@ -34,14 +34,14 @@ function ProjectCard({ project, style: extraStyle }) {
   const [hovered, setHovered] = useState(false);
   return (
     <div
+      className="glass-panel"
       style={{
-        position:'relative', overflow:'hidden', borderRadius:'20px',
-        background: hovered ? 'rgba(16,185,129,0.045)' : 'rgba(16,185,129,0.025)',
-        border:`1px solid ${hovered ? `${project.accent}38` : 'rgba(16,185,129,0.08)'}`,
+        position:'relative', overflow:'hidden',
         padding: project.featured ? '40px' : '32px',
-        transition:'all .35s ease',
-        boxShadow: hovered ? `0 24px 60px rgba(0,0,0,0.4), 0 0 0 1px ${project.accent}18` : 'none',
-        transform: hovered ? 'translateY(-4px)' : 'none',
+        cursor:'default', display:'flex', flexDirection:'column',
+        borderColor: hovered ? `${project.accent}50` : 'rgba(255, 255, 255, 0.06)',
+        transform: hovered ? 'translateY(-6px)' : 'none',
+        boxShadow: hovered ? `0 24px 60px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1), 0 0 0 1px ${project.accent}18` : undefined,
         cursor:'default', display:'flex', flexDirection:'column',
         ...extraStyle,
       }}
@@ -52,21 +52,21 @@ function ProjectCard({ project, style: extraStyle }) {
       <div style={{ position:'absolute', top:0, left:0, right:0, height:'1px', background:`linear-gradient(90deg,transparent,${project.accent},transparent)`, opacity: hovered ? 1 : 0, transition:'opacity .35s' }} />
 
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'24px' }}>
-        <span style={{ fontFamily:"'Space Mono',monospace", fontSize:'11px', fontWeight:700, letterSpacing:'3px', color:'#4b6858' }}>/{project.id}</span>
+        <span style={{ fontFamily:"'Space Mono',monospace", fontSize:'11px', fontWeight:700, letterSpacing:'3px', color:'#94a3b8' }}>/{project.id}</span>
         <span style={{ padding:'4px 12px', borderRadius:'999px', background:`${project.accent}12`, border:`1px solid ${project.accent}25`, fontFamily:"'Space Mono',monospace", fontSize:'10px', fontWeight:700, letterSpacing:'1px', textTransform:'uppercase', color:project.accent }}>
           {project.category}
         </span>
       </div>
 
-      <h3 style={{ fontFamily:"'Space Grotesk',sans-serif", fontSize: project.featured ? '26px' : '20px', fontWeight:700, letterSpacing:'-0.03em', color:'#ecfdf5', marginBottom:'14px', lineHeight:1.15 }}>
+      <h3 style={{ fontFamily:"'Space Grotesk',sans-serif", fontSize: project.featured ? '26px' : '20px', fontWeight:700, letterSpacing:'-0.03em', color:'#f8fafc', marginBottom:'14px', lineHeight:1.15 }}>
         {project.title}
       </h3>
-      <p style={{ fontSize:'14px', lineHeight:1.75, color:'#94a3b8', marginBottom:'24px', flex:1 }}>{project.desc}</p>
+      <p style={{ fontSize:'14px', lineHeight:1.75, color:'#cbd5e1', marginBottom:'24px', flex:1 }}>{project.desc}</p>
 
       {project.featured && (
         <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'8px', marginBottom:'24px' }}>
           {project.highlights.map(h => (
-            <div key={h} style={{ display:'flex', alignItems:'center', gap:'8px', fontSize:'13px', color:'#94a3b8' }}>
+            <div key={h} style={{ display:'flex', alignItems:'center', gap:'8px', fontSize:'13px', color:'#cbd5e1' }}>
               <div style={{ width:'5px', height:'5px', borderRadius:'50%', background:project.accent, flexShrink:0 }} />
               {h}
             </div>
@@ -86,16 +86,16 @@ function ProjectCard({ project, style: extraStyle }) {
 export default function Projects() {
   return (
     <section id="projects" style={{ padding:'120px 0', position:'relative', zIndex:1 }}>
-      <div style={{ position:'absolute', inset:0, background:'radial-gradient(ellipse 60% 50% at 50% 60%,rgba(16,185,129,0.05),transparent)', pointerEvents:'none' }} />
+      <div style={{ position:'absolute', inset:0, background:'radial-gradient(ellipse 60% 50% at 50% 60%,rgba(37, 99, 235,0.05),transparent)', pointerEvents:'none' }} />
       <div className="container">
         <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-end', flexWrap:'wrap', gap:'24px', marginBottom:'72px' }}>
           <div>
             <div className="label"><span className="label-dot" />Portfolio</div>
-            <h2 style={{ fontFamily:"'Space Grotesk',sans-serif", fontSize:'clamp(2.2rem,5vw,3.8rem)', fontWeight:700, letterSpacing:'-0.03em', color:'#ecfdf5' }}>
-              Selected <span style={{ background:'linear-gradient(135deg,#10b981,#f59e0b)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>Projects</span>
+            <h2 style={{ fontFamily:"'Space Grotesk',sans-serif", fontSize:'clamp(2.2rem,5vw,3.8rem)', fontWeight:700, letterSpacing:'-0.03em', color:'#f8fafc' }}>
+              Selected <span style={{ background:'linear-gradient(135deg,#2563eb,#0ea5e9)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>Projects</span>
             </h2>
           </div>
-          <span style={{ fontFamily:"'Space Mono',monospace", fontSize:'12px', color:'#4b6858' }}>3 Projects Built</span>
+          <span style={{ fontFamily:"'Space Mono',monospace", fontSize:'12px', color:'#94a3b8' }}>3 Projects Built</span>
         </div>
 
         <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'20px' }}>
