@@ -46,74 +46,15 @@ function Counter({ end, suffix = '' }) {
   return <span ref={ref}>{val}{suffix}</span>;
 }
 
-// True 3D Humanoid Mouse Tracking Avatar (Professional & Big)
-function HumanAvatar() {
-  const headRef = useRef();
-  const bustRef = useRef();
-  const [target] = useState(() => new THREE.Vector3(0, 0, 5));
-
-  useFrame(({ mouse, clock }) => {
-    // Gentle floating animation for the entire bust
-    if (bustRef.current) {
-      bustRef.current.position.y = Math.sin(clock.getElapsedTime() * 1.5) * 0.05 - 0.5;
-    }
-
-    // Smoothly interpolate the look target towards the mouse coordinates
-    target.lerp(new THREE.Vector3(mouse.x * 6, mouse.y * 6, 6), 0.1);
-    if (headRef.current) {
-      headRef.current.lookAt(target);
-    }
-  });
-
-  return (
-    <group ref={bustRef} scale={1.8}>
-      {/* Shoulders / Torso */}
-      <mesh position={[0, -1.2, 0]}>
-        <capsuleGeometry args={[1.0, 0.8, 4, 32]} />
-        <meshStandardMaterial color="#020617" roughness={0.2} metalness={0.9} />
-      </mesh>
-      
-      {/* Neck */}
-      <mesh position={[0, -0.3, 0]}>
-        <cylinderGeometry args={[0.22, 0.28, 0.6, 32]} />
-        <meshStandardMaterial color="#2563eb" roughness={0.4} metalness={0.6} />
-      </mesh>
-
-      {/* Head Group (Tracks Mouse) */}
-      <group ref={headRef} position={[0, 0.3, 0]}>
-        {/* Head Base */}
-        <mesh castShadow receiveShadow position={[0, 0.2, 0]}>
-          <capsuleGeometry args={[0.55, 0.4, 8, 64]} />
-          <meshStandardMaterial color="#020617" roughness={0.15} metalness={0.85} />
-        </mesh>
-        
-        {/* Sleek Visor */}
-        <mesh position={[0, 0.2, 0.5]} rotation={[-0.05, 0, 0]}>
-          <boxGeometry args={[0.95, 0.35, 0.4]} />
-          <meshStandardMaterial color="#000000" roughness={0.05} metalness={1} />
-        </mesh>
-
-        {/* Emerald Eye (Horizontal Slit) */}
-        <mesh position={[-0.22, 0.2, 0.71]} rotation={[0, 0, Math.PI/2]}>
-          <capsuleGeometry args={[0.03, 0.15, 4, 16]} />
-          <meshBasicMaterial color="#2563eb" />
-          <pointLight color="#2563eb" intensity={0.6} distance={2} />
-        </mesh>
-
-        {/* Gold Eye (Horizontal Slit) */}
-        <mesh position={[0.22, 0.2, 0.71]} rotation={[0, 0, Math.PI/2]}>
-          <capsuleGeometry args={[0.03, 0.15, 4, 16]} />
-          <meshBasicMaterial color="#38bdf8" />
-          <pointLight color="#38bdf8" intensity={0.6} distance={2} />
-        </mesh>
-      </group>
-    </group>
-  );
-}
+import { MocapAvatar, useFaceTracker } from './MocapAvatar';
 
 export default function Hero() {
   const role = useTypewriter(ROLES);
   const cardRef = useRef(null);
+  const [webcamActive, setWebcamActive] = useState(false);
+
+  // Initialize face tracking logic
+  const { videoRef, trackingDataRef, loading, error } = useFaceTracker(webcamActive);
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -215,61 +156,124 @@ export default function Hero() {
           </div>
 
           {/* RIGHT – Big Separate 3D Visual */}
-          <div className="hero-visual" style={{ position:'relative', display:'flex', justifyContent:'center', height:'500px' }}>
+          <div className="hero-visual" style={{ position:'relative', display:'flex', flexDirection:'column', alignItems:'center', height:'550px' }}>
             
             {/* The 3D Canvas (Big and Separate) */}
-            <div style={{ position: 'absolute', inset: -60, zIndex: 2, cursor: 'pointer' }}>
-              <Canvas camera={{ position: [0, 0, 6], fov: 45 }}>
-                <ambientLight intensity={0.6} />
-                <directionalLight position={[10, 10, 5]} intensity={2.5} color="#2563eb" />
-                <directionalLight position={[-10, -5, 5]} intensity={1.5} color="#0ea5e9" />
-                <directionalLight position={[0, -10, -5]} intensity={1.5} color="#020617" />
-                <HumanAvatar />
+            <div style={{ width: '100%', height: '420px', position: 'relative', zIndex: 2 }}>
+              <Canvas camera={{ position: [0, 0, 4.8], fov: 45 }}>
+                <ambientLight intensity={1.5} />
+                <directionalLight position={[10, 10, 5]} intensity={2.5} color="#38bdf8" />
+                <directionalLight position={[-10, -5, 5]} intensity={1.5} color="#2563eb" />
+                <directionalLight position={[0, -10, -5]} intensity={0.5} color="#090d16" />
+                <MocapAvatar trackingDataRef={trackingDataRef} />
               </Canvas>
             </div>
 
-            {/* Floating Identity Badge */}
+            {/* Interactive Motion Capture Control Panel */}
             <div style={{
-              position:'absolute', bottom:'10%', left:'-15%', zIndex:3,
-              background:'rgba(6,15,10,0.85)', border:'1px solid rgba(37, 99, 235,0.3)',
-              borderRadius:'20px', padding:'22px 28px', backdropFilter:'blur(16px)',
-              boxShadow:'0 20px 40px rgba(0,0,0,0.5)',
-              animation:'float 5s ease-in-out infinite',
+              zIndex: 10,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              width: '90%',
+              padding: '12px 16px',
+              borderRadius: '16px',
+              background: 'rgba(15, 23, 42, 0.65)',
+              border: '1px solid rgba(148, 163, 184, 0.12)',
+              backdropFilter: 'blur(12px)',
+              boxShadow: '0 10px 30px -10px rgba(0,0,0,0.5)',
+              marginTop: '10px'
             }}>
-              <h3 style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:700, fontSize:'20px', color:'#f8fafc', marginBottom:'6px', letterSpacing:'-0.02em' }}>
-                Nanthidha Saravanan
-              </h3>
-              <div style={{ display:'flex', alignItems:'center', gap:'8px' }}>
-                <span style={{ width:'6px', height:'6px', borderRadius:'50%', background:'#2563eb', boxShadow:'0 0 8px #2563eb' }} />
-                <p style={{ fontFamily:"'Space Mono',monospace", fontSize:'11px', color:'#2563eb', letterSpacing:'2px', textTransform:'uppercase' }}>
-                  Software Engineer
-                </p>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                <span style={{ fontSize: '11px', fontWeight: 600, color: '#94a3b8', fontFamily: "'Space Mono',monospace" }}>
+                  {webcamActive ? '🟢 WEBCAM MOCAP MODE' : '🖱️ MOUSE TRACKING MODE'}
+                </span>
+                
+                <button 
+                  onClick={() => setWebcamActive(!webcamActive)}
+                  style={{
+                    cursor: 'pointer',
+                    padding: '6px 12px',
+                    borderRadius: '8px',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    fontFamily: "'Space Grotesk',sans-serif",
+                    background: webcamActive ? '#ef4444' : '#2563eb',
+                    color: '#ffffff',
+                    border: 'none',
+                    transition: 'all 0.2s ease',
+                    boxShadow: webcamActive ? '0 0 10px rgba(239, 68, 68, 0.4)' : '0 4px 12px rgba(37, 99, 237, 0.3)',
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; }}
+                  onMouseLeave={e => { e.currentTarget.style.transform = 'none'; }}
+                >
+                  {webcamActive ? 'Turn Off Webcam' : 'Try Webcam MoCap'}
+                </button>
               </div>
+
+              {loading && (
+                <div style={{ fontSize: '11px', color: '#38bdf8', marginTop: '8px', width: '100%', textAlign: 'left', fontFamily: "'Space Mono',monospace" }}>
+                  ⏳ Initializing Face Landmarker models...
+                </div>
+              )}
+              {error && (
+                <div style={{ fontSize: '11px', color: '#f87171', marginTop: '8px', width: '100%', textAlign: 'left', fontFamily: "'Space Mono',monospace" }}>
+                  ⚠️ {error}
+                </div>
+              )}
             </div>
 
-            {/* Floating Stats Panel */}
-            <div style={{
-              position:'absolute', top:'15%', right:'-10%', zIndex:1,
-              background:'rgba(6,15,10,0.85)', border:'1px solid rgba(14, 165, 233,0.3)',
-              borderRadius:'16px', padding:'18px', backdropFilter:'blur(16px)',
-              display: 'flex', flexDirection: 'column', gap: '12px',
-              animation:'float 6s ease-in-out infinite 1s',
-              boxShadow:'0 20px 40px rgba(0,0,0,0.4)',
-            }}>
-              {[{ icon:'🎓', text:'8.07 CGPA — B.E. CSE' },{ icon:'🏆', text:'Dr. Kalam Award 2024' },{ icon:'⚡', text:'4 Internships' }].map(item => (
-                <div key={item.text} style={{ fontSize:'13px', color:'#64748b', display:'flex', alignItems:'center', gap:'10px', fontWeight:500 }}>
-                  <span style={{fontSize:'16px', filter:'drop-shadow(0 2px 4px rgba(0,0,0,0.3))'}}>{item.icon}</span> {item.text}
+            {/* Webcam Stream Picture-in-Picture PIP */}
+            {webcamActive && !loading && !error && (
+              <div style={{
+                position: 'absolute',
+                top: '12px',
+                right: '12px',
+                zIndex: 20,
+                width: '90px',
+                height: '68px',
+                borderRadius: '10px',
+                overflow: 'hidden',
+                border: '2px solid #2563eb',
+                boxShadow: '0 8px 24px rgba(0,0,0,0.6)',
+                background: '#000000',
+              }}>
+                <video 
+                  ref={videoRef} 
+                  autoPlay 
+                  playsInline 
+                  muted 
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    transform: 'scaleX(-1)', // Mirror feed
+                  }}
+                />
+                <div style={{
+                  position: 'absolute',
+                  bottom: '4px',
+                  left: '4px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  background: 'rgba(0,0,0,0.6)',
+                  padding: '2px 4px',
+                  borderRadius: '3px',
+                }}>
+                  <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#ef4444', animation: 'pulse-ring 1s ease-in-out infinite' }} />
+                  <span style={{ fontSize: '7px', color: '#ffffff', fontWeight: 700, fontFamily: "'Space Mono',monospace" }}>LIVE</span>
                 </div>
-              ))}
-            </div>
+              </div>
+            )}
 
             {/* Background glowing aura */}
-            <div style={{ position:'absolute', top:'45%', left:'50%', transform:'translate(-50%,-50%)', width:'350px', height:'350px', background:'radial-gradient(circle, rgba(37, 99, 235,0.15), transparent 70%)', filter:'blur(40px)', zIndex: 0, pointerEvents:'none' }} />
+            <div style={{ position:'absolute', top:'40%', left:'50%', transform:'translate(-50%,-50%)', width:'350px', height:'350px', background:'radial-gradient(circle, rgba(37, 99, 235,0.12), transparent 70%)', filter:'blur(40px)', zIndex: 0, pointerEvents:'none' }} />
           </div>
         </div>
 
         {/* Scroll hint */}
-        <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'8px', marginTop:'80px', opacity:0.4 }}>
+        <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'8px', marginTop:'60px', opacity:0.4 }}>
           <span style={{ fontFamily:"'Space Mono',monospace", fontSize:'10px', letterSpacing:'3px', textTransform:'uppercase', color:'#94a3b8' }}>scroll</span>
           <div style={{ width:'1px', height:'48px', background:'linear-gradient(to bottom,#2563eb,transparent)' }} />
         </div>
